@@ -1,0 +1,60 @@
+<div class="container py-4">
+    <h1 class="text-3xl font-bold text-center text-gray-800">Herramienta de Autoevaluación DigCompEdu</h1>
+    <p class="text-center text-gray-600 mt-2">Basada en el Marco Europeo para la Competencia Digital de los Educadores (DigCompEdu) y el Marco OpenEdu.</p>
+    <h2 class="text-2xl font-semibold text-gray-800 mb-4">¡Bienvenido/a!</h2>
+    <div class="space-y-4 text-gray-700">
+      <p>Esta herramienta de autoevaluación le ayudará a reflexionar sobre su grado de competencia digital como profesor en el ámbito de la Educación Superior.</p>
+        <p>Se basa en el Marco Europeo para la Competencia Digital de los Educadores (DigCompEdu) y el Marco OpenEdu. Al responder a las 25 preguntas de reflexión, recibirá comentarios detallados, con consejos útiles, y los hitos clave en su itinerario personal para una docencia innovadora.</p>
+        <p>El Área 7 ("Educación Abierta") no computará en la puntuación global de su autoevaluación y por lo tanto no será obligatorio contestar sus preguntas, pero si así lo estima, podrá obtener también una orientación de su desempeño en esta área competencial.</p>
+    </div>
+
+  <!-- ✅ Campo para ingresar el correo -->
+  <div class="mb-4 text-center">
+    <label for="email" class="form-label fw-bold">Correo electrónico</label>
+    <input
+      id="email"
+      type="email"
+      class="form-control w-50 mx-auto"
+      placeholder="ejemplo@correo.com"
+      [(ngModel)]="email"
+      name="email"
+      required
+    />
+  </div>
+
+  <form (ngSubmit)="onEnviar()">
+    <div *ngFor="let pregunta of preguntas" class="card shadow-sm mb-4">
+      <div class="card-body">
+        <h5 class="card-title text-dark">{{ pregunta.texto }}</h5>
+        <hr />
+
+        <div *ngFor="let grupo of grupos">
+          <ng-container *ngIf="grupo.id === pregunta.id_grupo">
+            <div
+              class="list-group list-group-flush mt-2"
+              *ngFor="let opcion of grupo.opciones"
+            >
+              <label class="list-group-item d-flex align-items-center gap-2">
+                <input
+                  type="radio"
+                  class="form-check-input me-2"
+                  name="{{ pregunta.id }}"
+                  [value]="opcion.id"
+                  [(ngModel)]="respuestas[pregunta.id]"
+                  (change)="onSeleccionar(pregunta.id, opcion.id)"
+                />
+                {{ opcion.texto }}
+              </label>
+            </div>
+          </ng-container>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center">
+      <button type="submit" class="btn btn-primary px-4 py-2">
+        Enviar respuestas
+      </button>
+    </div>
+  </form>
+</div>

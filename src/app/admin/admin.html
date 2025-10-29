@@ -1,0 +1,22 @@
+<div class="container py-4">
+  <h2 class="text-center text-primary mb-4">Panel de Administración</h2>
+
+  <ul class="nav nav-tabs mb-3 justify-content-center">
+    <li class="nav-item">
+      <a routerLink="preguntas" routerLinkActive="active" class="nav-link">
+         Ver Preguntas
+      </a>
+    </li>
+    <li class="nav-item">
+      <a routerLink="crear-preguntas" routerLinkActive="active" class="nav-link">
+        📝 Crear Preguntas
+      </a>
+    </li>
+    <li class="nav-item">
+      <a routerLink="ver-respuestas" routerLinkActive="active" class="nav-link">
+        📊 Ver Respuestas
+      </a>
+    </li>
+  </ul>
+  <router-outlet></router-outlet>
+</div>
